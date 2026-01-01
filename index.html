@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ink & Element | Motion Picture Production</title>
+    
+    <style>
+        /* --- LOAD LOCAL FONT --- */
+        @font-face {
+            font-family: 'BankGothic';
+            src: url('BankGothic.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #000000; /* Pure Black */
+            --card-bg: #080808;
+            --text-primary: #ffffff; /* Pure White */
+            --text-secondary: #ffffff; /* General Body White */
+            --text-dim: #666666; /* Dimmed Text for Interaction */
+            --accent: #ffffff; /* White Accent */
+            --border-color: #222222;
+            
+            /* STRICT TIMES NEW ROMAN */
+            --font-main: 'Times New Roman', Times, serif;
+            /* BANK GOTHIC FOR CONTACT (Now linked to the file) */
+            --font-contact: 'BankGothic', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 19px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-main);
+            font-weight: 400;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s ease;
+            font-family: var(--font-main);
+        }
+
+        a:hover {
+            opacity: 0.7;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: normal;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+            transition: background 0.3s ease, padding 0.3s ease;
+        }
+        
+        nav.scrolled {
+            padding: 15px 50px;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid #111;
+        }
+
+        /* Nav Image Styles */
+        .nav-logo-container {
+            display: block;
+            line-height: 0;
+        }
+
+        .nav-logo-img {
+            height: 80px; 
+            width: auto;
+            display: block;
+            filter: contrast(200%) saturate(200%);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-family: var(--font-main);
+            letter-spacing: 0.1em;
+            color: #ccc;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 0 20px;
+            background-color: var(--bg-color);
+        }
+
+        .hero-logo-img {
+            max-width: 800px;
+            width: 90%;
+            height: auto;
+            opacity: 0;
+            animation: fadeUp 1.2s forwards 0.3s;
+        }
+
+        .hero-sub {
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.2em;
+            font-family: var(--font-main);
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 1s forwards 2s;
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            padding: 200px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            letter-spacing: 0.2em;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 300;
+            font-family: var(--font-main);
+            line-height: 1.4;
+        }
+
+        /* --- PHILOSOPHY SPECIFIC STYLES --- */
+        .philosophy-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .philo-line-large {
+            font-size: 1.1rem; /* Reduced from 2.2rem to match philo-line-small */
+            line-height: 1.2;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .philo-line-small {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #aaaaaa;
+            max-width: 600px;
+            margin-top: 20px;
+        }
+
+        /* --- SLATE / DOMAINS (Horizontal) --- */
+        .domains-wrapper {
+            border: 1px solid var(--border-color);
+            display: flex;
+        }
+
+        .domain-row {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            border-right: 1px solid var(--border-color);
+            min-height: 400px;
+        }
+
+        .domain-row:last-child {
+            border-right: none;
+        }
+
+        .domain-num {
+            width: 100%;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font-main);
+            font-size: 1.5rem;
+            color: #333; /* Dark Grey by default */
+            border-bottom: 1px solid var(--border-color);
+            transition: color 0.3s ease;
+        }
+
+        /* Only change to white when hovering the DOMAIN BOX */
+        .domain-row:hover .domain-num {
+            color: #ffffff;
+        }
+
+        .domain-content {
+            width: 100%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            flex-grow: 1;
+            transition: background 0.3s ease;
+            text-align: center;
+        }
+
+        .domain-content:hover {
+            background: #0a0a0a;
+        }
+
+        .domain-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            letter-spacing: 0.1em;
+            color: var(--text-primary);
+        }
+
+        .domain-content p {
+            color: var(--text-dim); 
+            max-width: 100%;
+            margin: 0 auto;
+            transition: color 0.3s ease;
+        }
+
+        .domain-content:hover p {
+            color: var(--text-primary);
+        }
+
+        /* --- TECH SPECS --- */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .tech-card {
+            display: block;
+            padding: 80px 40px;
+            text-align: center;
+            transition: background 0.3s ease; 
+            position: relative;
+            color: var(--text-primary);
+        }
+
+        .tech-card:first-child {
+            border-right: 1px solid var(--border-color);
+        }
+
+        .tech-card:hover {
+            background-color: #0a0a0a; 
+            opacity: 1;
+        }
+
+        .tech-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            letter-spacing: 0.1em;
+        }
+
+        .tech-card span {
+            display: block;
+            font-family: var(--font-main);
+            font-style: italic;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .tech-logo-img {
+            display: block;
+            max-width: 150px; /* Fixed width for consistency */
+            height: auto;
+            margin: 0 auto 30px auto; /* Center and space below */
+        }
+
+        .tech-details {
+            display: inline-block;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            line-height: 2;
+        }
+
+        /* --- FESTIVALS --- */
+        .festival-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 60px;
+            row-gap: 15px;
+            font-size: 0.95rem;
+            border-left: 1px solid var(--border-color);
+            padding-left: 40px;
+        }
+
+        .festival-item {
+            color: var(--text-secondary);
+            border-bottom: 1px solid #111;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .festival-item:hover {
+            color: #fff;
+            border-bottom-color: #333;
+            opacity: 1;
+        }
+
+        .festival-name {
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .festival-loc {
+            font-style: italic;
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+
+        /* --- PARTNERS --- */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .partner-name {
+            display: block;
+            font-family: var(--font-main);
+            font-size: 1.2rem;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            transition: color 0.4s ease;
+            text-decoration: none;
+        }
+
+        .partner-logo-img {
+            display: block;
+            margin: 0 auto 30px auto;
+            max-width: 350px; /* Increased size significantly */
+            width: 100%;
+            height: auto;
+            filter: contrast(200%) saturate(0%);
+            transition: filter 0.4s ease;
+        }
+
+        .partner-name:hover .partner-logo-img {
+            filter: contrast(100%) saturate(100%);
+        }
+
+        .partner-name:hover {
+            color: #fff;
+            opacity: 1;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 120px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-link {
+            font-family: var(--font-contact);
+            font-size: 1.5rem;
+            letter-spacing: 0.1em;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+        
+        .contact-link:hover {
+            border-bottom-color: #fff;
+        }
+
+        /* Subscription Area */
+        .subscription-wrapper {
+            margin-top: 20px;
+            margin-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sub-btn {
+            font-family: var(--font-contact);
+            font-size: 1rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border: 1px solid #666;
+            padding: 15px 40px;
+            transition: all 0.3s ease;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .sub-btn:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .footer-meta {
+            margin-top: 40px;
+            color: #333;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-family: var(--font-main);
+        }
+
+        /* --- MODAL (POPUP) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: #000;
+            border: 1px solid #333;
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+        .modal-close:hover { color: #fff; }
+
+        .modal-title {
+            font-family: var(--font-main);
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .modal-desc {
+            color: #aaa;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            margin-bottom: 40px;
+            letter-spacing: 0.05em;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .modal-input {
+            background: transparent;
+            border: 1px solid #444;
+            padding: 15px;
+            color: #fff;
+            font-family: var(--font-contact);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        .modal-input:focus {
+            outline: none;
+            border-color: #fff;
+        }
+        .modal-input::placeholder {
+            color: #666;
+        }
+
+        .modal-options {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            color: #aaa;
+            font-family: var(--font-contact);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .modal-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .modal-label input {
+            accent-color: #fff;
+            cursor: pointer;
+        }
+
+        .modal-submit {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 15px;
+            font-family: var(--font-contact);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+        .modal-submit:hover {
+            background: #ddd;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(40px); }
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+            from { opacity: 0; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-logo-img { max-width: 90%; }
+            
+            .festival-list {
+                grid-template-columns: 1fr;
+                column-gap: 0;
+                padding-left: 0;
+                border-left: none;
+            }
+
+            .domains-wrapper {
+                flex-direction: column;
+            }
+
+            .domain-row {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                min-height: auto;
+            }
+
+            .domain-row:last-child {
+                border-bottom: none;
+            }
+
+            .domain-num {
+                border-bottom: 1px solid var(--border-color);
+                padding: 20px;
+            }
+            
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            .tech-card:first-child {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .partners-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .sub-options {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+
+            nav {
+                justify-content: center;
+                padding: 15px;
+            }
+            .nav-links { display: none; } 
+            .nav-logo-container { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="nav-logo-container">
+            <img src="2.png" alt="Ink & Element" class="nav-logo-img">
+        </a>
+        
+        <div class="nav-links">
+            <a href="#about">MISSION</a>
+            <a href="#slate">SLATE</a>
+            <a href="#tech">TECH</a>
+            <a href="#festivals">CIRCUIT</a>
+            <a href="#contact">CONTACT</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <img src="1.png" alt="Ink & Element Logo" class="hero-logo-img">
+        <div class="hero-sub">Los Angeles &bull; CA</div>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>The Philosophy</h2>
+                <div class="philosophy-stack">
+                    <div class="philo-line-large"><span style="text-decoration: underline;">We do not manufacture content.</span></div>
+                    <div class="philo-line-large"><span style="border-bottom: 3px double #fff;">We architect legacy.</span></div>
+                    <div class="philo-line-small">Sitting at the intersection of raw human orignal productions, Ink & Element©, bridges the gap between independent grit and studio scale.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="slate">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Three Domains</h2>
+            </div>
+            
+            <div class="domains-wrapper reveal">
+                <!-- Domain 1 -->
+                <div class="domain-row">
+                    <div class="domain-num">I</div>
+                    <div class="domain-content">
+                        <h3>Singular Sport Dramas</h3>
+                        <p>Beyond the arena. We deconstruct the psychology of athletes, focusing on their isolation on performance and the absolute cost of victory.</p>
+                    </div>
+                </div>
+
+                <!-- Domain 2 -->
+                <div class="domain-row">
+                    <div class="domain-num">II</div>
+                    <div class="domain-content">
+                        <h3>History</h3>
+                        <p>Period pieces stripped of nostalgia. We present the past with raw, visceral, imagery, focusing on the unseen mechanics of historical change to change futures.</p>
+                    </div>
+                </div>
+
+                <!-- Domain 3 -->
+                <div class="domain-row">
+                    <div class="domain-num">III</div>
+                    <div class="domain-content">
+                        <h3>Dramas</h3>
+                        <p>Character studies that demand attention. Original and adapted complex narratives, exploring the fragility of human connection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Technical Standards</h2>
+                <p>Timeless imagery conducted exclusively for large-format cinema.</p>
+            </div>
+            <div class="tech-grid reveal">
+                <a href="https://www.arri.com/" target="_blank" rel="noopener noreferrer" class="tech-card">
+                    <img src="arri.png" alt="ARRI Camera Logo" class="tech-logo-img">
+                    <span>System Architecture</span>
+                    <div class="tech-details">
+                        ALEXA 35<br>
+                        ALEXA Mini LF
+                    </div>
+                </a>
+                <a href="https://pro.sony/ue_US/products/digital-cinema-cameras" target="_blank" rel="noopener noreferrer" class="tech-card">
+                    <img src="sony_cam.png" alt="SONY CineAlta Camera Logo" class="tech-logo-img">
+                    <span>CineAlta Systems</span>
+                    <div class="tech-details">
+                        VENICE 2<br>
+                        BURANO
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="festivals">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>The Circuit</h2>
+            </div>
+            
+            <div class="festival-list reveal">
+                <a href="https://www.festival-cannes.com/" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">Cannes Film Festival</span> <span class="festival-loc">France</span>
+                </a>
+                <a href="https://www.labiennale.org/en/cinema" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">Venice Film Festival</span> <span class="festival-loc">Italy</span>
+                </a>
+                <a href="https://whatson.bfi.org.uk/lff" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">BFI London Film Festival</span> <span class="festival-loc">UK</span>
+                </a>
+                <a href="https://www.edfilmfest.org.uk/" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">Edinburgh Int'l Film Festival</span> <span class="festival-loc">UK</span>
+                </a>
+                <a href="https://www.berlinale.de/" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">Berlin Int'l Film Festival</span> <span class="festival-loc">Germany</span>
+                </a>
+                <a href="https://www.filmlinc.org/nyff/" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">New York Film Festival</span> <span class="festival-loc">USA</span>
+                </a>
+                <a href="https://www.sundance.org/" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">Sundance Film Festival</span> <span class="festival-loc">USA</span>
+                </a>
+                <a href="https://tiff.net/" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">Toronto Int'l Film Festival</span> <span class="festival-loc">Canada</span>
+                </a>
+                <a href="https://www.sansebastianfestival.com/" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">San Sebastián Int'l Film Festival</span> <span class="festival-loc">Spain</span>
+                </a>
+                <a href="https://www.tiff-jp.net/" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">Tokyo Int'l Film Festival</span> <span class="festival-loc">Japan</span>
+                </a>
+                <a href="https://www.torinofilmfest.org/" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">Torino Film Festival</span> <span class="festival-loc">Italy</span>
+                </a>
+                <a href="https://iffr.com/" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">Rotterdam Int'l Film Festival</span> <span class="festival-loc">Netherlands</span>
+                </a>
+                <a href="https://miff.com.au/" target="_blank" rel="noopener noreferrer" class="festival-item">
+                    <span class="festival-name">Melbourne Int'l Film Festival</span> <span class="festival-loc">Australia</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="partners">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Distribution</h2>
+            </div>
+            <div class="partners-grid reveal">
+                <a href="https://www.searchlightpictures.com/" target="_blank" rel="noopener noreferrer" class="partner-name">
+                    <img src="searchlight.png" alt="Searchlight Pictures Logo" class="partner-logo-img">
+                    Searchlight Pictures
+                </a>
+                <a href="https://a24films.com/" target="_blank" rel="noopener noreferrer" class="partner-name">
+                    <img src="A24.png" alt="A24 Logo" class="partner-logo-img">
+                    A24
+                </a>
+                <a href="https://www.sonyclassics.com/" target="_blank" rel="noopener noreferrer" class="partner-name">
+                    <img src="sony.png" alt="Sony Pictures Classics Logo" class="partner-logo-img">
+                    Sony Pictures Classics
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <a href="mailto:hello@inkandelement.com" class="contact-link">hello@inkandelement.com</a>
+            
+            <div class="subscription-wrapper">
+                <button id="open-subscribe" class="sub-btn">SUBSCRIBE</button>
+            </div>
+
+            <div class="footer-meta">
+                <span>&copy; 2025 Ink & Element</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTRO MODAL (Triggers on Load) -->
+    <div class="modal-overlay" id="intro-modal">
+        <div class="modal-content">
+            <span class="modal-close" id="close-intro">&times;</span>
+            <div class="modal-title">Welcome to Ink & Element</div>
+            <div class="modal-desc">Join our exclusive list for casting calls and production updates.</div>
+            <form class="modal-form">
+                <input type="email" class="modal-input" placeholder="Enter your email" required>
+                <div class="modal-options">
+                    <label class="modal-label">
+                        <input type="radio" name="intro-list-type" value="auditions" required> Auditions
+                    </label>
+                    <label class="modal-label">
+                        <input type="radio" name="intro-list-type" value="productions" required> Productions
+                    </label>
+                </div>
+                <button type="submit" class="modal-submit">SUBSCRIBE TO NEWSLETTER</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SUBSCRIBE MODAL (Triggers from Footer) -->
+    <div class="modal-overlay" id="subscribe-modal">
+        <div class="modal-content">
+            <span class="modal-close" id="close-subscribe">&times;</span>
+            <div class="modal-title">Join the List</div>
+            <form class="modal-form">
+                <input type="email" class="modal-input" placeholder="Enter your email" required>
+                <div class="modal-options">
+                    <label class="modal-label">
+                        <input type="radio" name="list-type" value="auditions" required> Auditions
+                    </label>
+                    <label class="modal-label">
+                        <input type="radio" name="list-type" value="productions" required> Productions
+                    </label>
+                </div>
+                <button type="submit" class="modal-submit">Confirm</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Scroll Reveal Logic
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Trigger on load
+
+        // Navbar logic
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('subscribe-modal');
+        const openBtn = document.getElementById('open-subscribe');
+        const closeBtn = document.getElementById('close-subscribe');
+
+        // Intro Modal Elements
+        const introModal = document.getElementById('intro-modal');
+        const closeIntroBtn = document.getElementById('close-intro');
+
+        // Show Intro Modal on Load
+        if (introModal) {
+             setTimeout(() => {
+                introModal.classList.add('open');
+            }, 1750); // Small delay for smooth entrance
+        }
+
+        // Close Intro Modal
+        if (closeIntroBtn && introModal) {
+            closeIntroBtn.addEventListener('click', () => {
+                introModal.classList.remove('open');
+            });
+        }
+
+        // Subscribe Modal Open/Close
+        if (openBtn && modal) {
+            openBtn.addEventListener('click', () => {
+                modal.classList.add('open');
+            });
+        }
+
+        if (closeBtn && modal) {
+            closeBtn.addEventListener('click', () => {
+                modal.classList.remove('open');
+            });
+        }
+
+        // Close on click outside (handles both modals)
+        window.addEventListener('click', (e) => {
+            if (modal && e.target === modal) {
+                modal.classList.remove('open');
+            }
+            if (introModal && e.target === introModal) {
+                introModal.classList.remove('open');
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>
